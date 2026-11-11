@@ -78,10 +78,16 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/plugins/%{DIRNAME}.so
 %defattr(0664,root,root,0775)
 %{_datadir}/smartmet/%{DIRNAME}
+%dir %{_datadir}/smartmet/config-schema
+%{_datadir}/smartmet/config-schema/plugins.grid-admin.json
 
 %changelog
 * Fri Nov 13 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.11.13-1.fmi
 - Include cleanup: files include what they use, unnecessary includes removed. No functional changes
+
+* Wed Nov 11 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.11.11-2.fmi
+- Added a schema of the configuration settings, installed as
+  config-schema/plugins.grid-admin.json
 
 * Wed Nov 11 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.11.11-1.fmi
 - /grid-console says why modifications are disabled (session modifyNote and logControlNote) instead of silently hiding the controls

@@ -94,6 +94,8 @@ install:
 	$(INSTALL_PROG) $(LIBFILE) $(plugindir)/$(LIBFILE)
 	@mkdir -p $(datadir)/smartmet/grid-admin
 	$(INSTALL_DATA) ui/*.html ui/*.js ui/*.css $(datadir)/smartmet/grid-admin/
+	@mkdir -p $(datadir)/smartmet/config-schema
+	$(INSTALL_DATA) cnf/config-schema.json $(datadir)/smartmet/config-schema/plugins.grid-admin.json
 
 test:
 	@if [ -f test/Makefile ] ; then $(MAKE) -C test $@; else echo "No tests available"; fi
