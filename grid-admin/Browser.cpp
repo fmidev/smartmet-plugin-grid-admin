@@ -307,8 +307,12 @@ namespace
 {
 void to_hex_string(uint8_t hash[20], char output[41])
 {
+  static const char digits[] = "0123456789abcdef";
   for (int i = 0; i < 20; i++)
-    sprintf(output + i*2, "%02x", hash[i]);
+  {
+    output[i*2] = digits[hash[i] >> 4];
+    output[i*2 + 1] = digits[hash[i] & 15];
+  }
   output[40] = '\0';
 }
 
