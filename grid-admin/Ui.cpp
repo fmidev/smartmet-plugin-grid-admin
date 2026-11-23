@@ -59,6 +59,7 @@
 #include <cstdint>
 #include <ctime>
 #include <iterator>
+#include <limits>
 #include <map>
 #include <memory>
 #include <mutex>
@@ -131,6 +132,18 @@ long long requiredInteger(const HTTP::Request& theRequest, const char* name)
   if (!value || value->empty())
     throw BadRequest(std::string("Parameter '") + name + "' is missing");
   return optionalInteger(theRequest, name, 0);
+}
+
+// An id of a narrower type than the parsed integer. A value which does not fit is rejected:
+// a plain cast would turn it into the id of another record (4294967297 into producer 1).
+
+template <typename Id>
+Id requiredIdParameter(const HTTP::Request& theRequest, const char* name)
+{
+  const long long value = requiredInteger(theRequest, name);
+  if (value < 0 || static_cast<unsigned long long>(value) > std::numeric_limits<Id>::max())
+    throw BadRequest(std::string("Parameter '") + name + "' is out of range");
+  return static_cast<Id>(value);
 }
 
 std::string timeString(time_t t)
@@ -1091,7 +1104,7 @@ Json::Value Plugin::api_generations(const HTTP::Request& theRequest)
 {
   try
   {
-    const auto producerId = static_cast<T::ProducerId>(requiredInteger(theRequest, "producer"));
+    const auto producerId = requiredIdParameter<T::ProducerId>(theRequest, "producer");
     auto contentServer = requestedContentServer(theRequest);
     auto source = theRequest.getParameter("source");
     const bool cache = (!source || source->empty() || *source == "cache");
@@ -1624,6 +1637,17 @@ unsigned long long requiredId(const Json::Value& json, const char* name)
     throw BadRequest(std::string("'") + name + "' must be given as a non-negative integer");
   return std::stoull(value);
 }
+
+// The same for an id of a narrower type: a value which does not fit is rejected
+
+template <typename Id>
+Id requiredNarrowId(const Json::Value& json, const char* name)
+{
+  const unsigned long long value = requiredId(json, name);
+  if (value > std::numeric_limits<Id>::max())
+    throw BadRequest(std::string("'") + name + "' is out of range");
+  return static_cast<Id>(value);
+}
 }  // namespace
 
 /*! \brief Adds, updates or deletes a producer, a generation, a file or a message.
@@ -1682,7 +1706,7 @@ Json::Value Plugin::api_modify(const HTTP::Request& theRequest, SessionManagemen
       }
       else
       {
-        const auto id = static_cast<T::ProducerId>(requiredId(json, "producer"));
+        const auto id = requiredNarrowId<T::ProducerId>(json, "producer");
         T::ProducerInfo p;
         if (contentServer->getProducerInfoById(0, id, p) != 0)
           throw NotFound("Unknown producer: " + std::to_string(id));
@@ -1700,7 +1724,7 @@ Json::Value Plugin::api_modify(const HTTP::Request& theRequest, SessionManagemen
     {
       if (action == "add")
       {
-        const auto producerId = static_cast<T::ProducerId>(requiredId(json, "producer"));
+        const auto producerId = requiredNarrowId<T::ProducerId>(json, "producer");
         T::ProducerInfo p;
         if (contentServer->getProducerInfoById(0, producerId, p) != 0)
           throw NotFound("Unknown producer: " + std::to_string(producerId));
@@ -1764,7 +1788,7 @@ Json::Value Plugin::api_modify(const HTTP::Request& theRequest, SessionManagemen
     else if (type == "content")
     {
       const auto fileId = static_cast<T::FileId>(requiredId(json, "file"));
-      const auto messageIndex = static_cast<T::MessageIndex>(requiredId(json, "message"));
+      const auto messageIndex = requiredNarrowId<T::MessageIndex>(json, "message");
       T::FileInfo f;
       if (contentServer->getFileInfoById(0, fileId, f) != 0)
         throw NotFound("Unknown file: " + std::to_string(fileId));
