@@ -8,7 +8,7 @@ GRID_TEST_REDIS ?= smartmet-grid-test-redis
 all:
 
 test:	start-valkey-db
-	if $(MAKE) test-impl; then ok=true; else ok=false; fi; $(MAKE) stop-valkey-db; $$ok
+	ok=true; $(MAKE) test-impl || ok=false; ./ApiGroupTest.sh || ok=false; $(MAKE) stop-valkey-db; $$ok
 
 clean:
 	rm -rf failures tmp

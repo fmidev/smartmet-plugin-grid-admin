@@ -115,7 +115,8 @@ Optional; controlled by `authenticationRequired` in the config.
 - **User store** — CSV-backed (`usersFile`, `groupsFile`); reloaded by
   `Browser::readUsers()`.
 - **Group-based authorization** — `grid-content-view` permission gates
-  access to the grid-engine browser.
+  access to the grid-engine browser; `method=` calls need a logged-in
+  member of the `grid-admin` group.
 - **Unauthenticated state** — `UserInfo::getUserId() == 0`.
 
 ## 7. Session management

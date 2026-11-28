@@ -395,9 +395,9 @@ void Plugin::requestHandler(Spine::Reactor &theReactor,const Spine::HTTP::Reques
       // Security: the Content Server API (method=) path performs the full, potentially
       // destructive Content Server operations (delete/add producer, file and content
       // registration, ...). When authentication is required it must not be reachable
-      // without a valid, logged-in browser session. Otherwise anyone could wipe the
-      // metadata or register attacker-controlled file paths/URLs via an unauthenticated
-      // GET request. Gate it here (before request()) so the rejection status is not
+      // without a valid browser session of a logged-in member of the grid-admin group.
+      // Otherwise anyone could wipe the metadata or register attacker-controlled file
+      // paths/URLs via an unauthenticated GET request. Gate it here (before request()) so the rejection status is not
       // overwritten by the ok/not_implemented mapping applied to request()'s result.
       auto method = theRequest.getParameter("method");
       if (method && *method > " " && itsAuthenticationRequired &&
@@ -405,7 +405,7 @@ void Plugin::requestHandler(Spine::Reactor &theReactor,const Spine::HTTP::Reques
       {
         theResponse.setStatus(Spine::HTTP::Status::forbidden);
         theResponse.setHeader("Content-Type", "text/plain; charset=UTF-8");
-        theResponse.setContent("Authentication required\n");
+        theResponse.setContent("Authentication as a member of the grid-admin group required\n");
         return;
       }
 

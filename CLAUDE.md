@@ -67,6 +67,7 @@ Sessions are in-process (not shared across server restarts), expire after 1 hour
 - Server-side `Browser::countHash()` performs the same SHA1 keyed hash to verify.
 - Successful login stores `UserInfo` in the session; `getUserId() == 0` means unauthenticated.
 - The `grid-content-view` permission controls Grid Engine browser access per user.
+- `method=` calls need a logged-in member of the `grid-admin` group (`Browser::isAuthenticated()`), otherwise 403.
 
 Users are loaded from CSV files specified by `usersFile` / `groupsFile` config keys.
 

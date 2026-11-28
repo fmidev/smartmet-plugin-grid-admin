@@ -73,6 +73,8 @@ make rpm
   (`URL=http://host:port/grid-admin ./test/AuthGating.sh`). It checks that an
   unauthenticated `method=` request is rejected with 403. It prints `SKIP` and exits 0
   when no server is reachable.
+* `test/ApiGroupTest.sh` (run by `make test`) starts its own smartmetd with
+  authentication on and checks that `method=` needs a logged-in `grid-admin` group member.
 * `make configtest` points at `cnf/crid-admin.conf.sample`, which does not exist, so it
   checks nothing. The real sample is `cfg/grid-admin-plugin.conf`.
 
@@ -125,7 +127,7 @@ make rpm
 
 ```
 requestHandler()
-  ├─ method= present and authenticationRequired and not Browser::isAuthenticated()  → 403 "Authentication required"
+  ├─ method= present and authenticationRequired and not Browser::isAuthenticated()  → 403 "Authentication as a member of the grid-admin group required"
   ├─ request()
   │    ├─ method= present → apiRequest()          (text/plain)
   │    └─ otherwise       → Browser::requestHandler()  (text/html)
@@ -186,7 +188,8 @@ Two things to remember:
 Set `authenticationRequired = true` in every deployment.
 
 `Browser::isAuthenticated()` is the check used for API calls: a valid `sessionId`
-cookie, a known session, the same client IP, and not expired.
+cookie, a known session, the same client IP, not expired, and a logged-in member of
+the `grid-admin` group (other users get 403 like anonymous ones).
 API clients therefore have to log in through the browser flow first and send the
 cookie.
 
@@ -300,7 +303,7 @@ All keys are under `smartmet.plugin.grid-admin`:
 
 | Key | Meaning |
 |-----|---------|
-| `authenticationRequired` | Require login for the browser and for `method=` calls (default `false`). |
+| `authenticationRequired` | Require login for the browser, and a login in the `grid-admin` group for `method=` calls (default `false`). |
 | `usersFile`, `groupsFile` | The CSV files above. |
 | `readMethodsEnabled`, `writeMethodsEnabled` | Which Content Server API methods `method=` may call (defaults `true` and `false`). |
 | `content-server.type` | `redis`, `postgresql`, `corba` or `http`. |
