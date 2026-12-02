@@ -3,7 +3,7 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet grid admin plugin
 Name: %{SPECNAME}
-Version: 26.11.13
+Version: 26.12.2
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
@@ -26,20 +26,20 @@ BuildRequires: %{smartmet_boost}-devel
 BuildRequires: libconfig17-devel
 BuildRequires: omniORB-devel >= 4.3.0
 BuildRequires: openssl-devel
-BuildRequires: smartmet-library-spine-devel >= 26.11.11
-BuildRequires: smartmet-library-locus-devel >= 26.10.16
-BuildRequires: smartmet-library-macgyver-devel >= 26.10.16
-BuildRequires: smartmet-library-newbase-devel >= 26.10.16
+BuildRequires: smartmet-library-spine-devel >= 26.12.2
+BuildRequires: smartmet-library-locus-devel >= 26.12.2
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.2
+BuildRequires: smartmet-library-newbase-devel >= 26.12.2
 BuildRequires: smartmet-library-grid-files-devel >= 26.10.16
 BuildRequires: smartmet-library-grid-content-devel >= 26.10.16
 BuildRequires: smartmet-engine-grid-devel >= 26.11.9-1
 BuildRequires: gdal312-devel
 BuildRequires: jsoncpp-devel
 Requires: libconfig17
-Requires: smartmet-library-locus >= 26.10.16
-Requires: smartmet-library-macgyver >= 26.10.17
-Requires: smartmet-library-newbase >= 26.10.17
-Requires: smartmet-library-spine >= 26.11.11
+Requires: smartmet-library-locus >= 26.12.2
+Requires: smartmet-library-macgyver >= 26.12.2
+Requires: smartmet-library-newbase >= 26.12.2
+Requires: smartmet-library-spine >= 26.12.2
 Requires: smartmet-engine-grid >= 26.11.9-1
 Requires: smartmet-server >= 26.10.17
 #Requires: %{smartmet_boost}-filesystem
@@ -80,6 +80,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/%{DIRNAME}
 
 %changelog
+* Wed Dec 2 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.2-1.fmi
+- Producer ids and message indexes which do not fit in 32 bits are rejected
+
 * Fri Nov 13 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.11.13-1.fmi
 - Include cleanup: files include what they use, unnecessary includes removed. No functional changes
 
