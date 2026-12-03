@@ -3,7 +3,7 @@
 %define SPECNAME smartmet-plugin-%{DIRNAME}
 Summary: SmartMet grid admin plugin
 Name: %{SPECNAME}
-Version: 26.12.2
+Version: 26.12.3
 Release: 1%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
@@ -26,22 +26,22 @@ BuildRequires: %{smartmet_boost}-devel
 BuildRequires: libconfig17-devel
 BuildRequires: omniORB-devel >= 4.3.0
 BuildRequires: openssl-devel
-BuildRequires: smartmet-library-spine-devel >= 26.12.2
-BuildRequires: smartmet-library-locus-devel >= 26.12.2
-BuildRequires: smartmet-library-macgyver-devel >= 26.12.2
-BuildRequires: smartmet-library-newbase-devel >= 26.12.2
-BuildRequires: smartmet-library-grid-files-devel >= 26.10.16
-BuildRequires: smartmet-library-grid-content-devel >= 26.10.16
-BuildRequires: smartmet-engine-grid-devel >= 26.11.9-1
+BuildRequires: smartmet-library-spine-devel >= 26.12.3
+BuildRequires: smartmet-library-locus-devel >= 26.12.3
+BuildRequires: smartmet-library-macgyver-devel >= 26.12.3
+BuildRequires: smartmet-library-newbase-devel >= 26.12.3
+BuildRequires: smartmet-library-grid-files-devel >= 26.12.3
+BuildRequires: smartmet-library-grid-content-devel >= 26.12.3
+BuildRequires: smartmet-engine-grid-devel >= 26.12.3
 BuildRequires: gdal312-devel
 BuildRequires: jsoncpp-devel
 Requires: libconfig17
-Requires: smartmet-library-locus >= 26.12.2
-Requires: smartmet-library-macgyver >= 26.12.2
-Requires: smartmet-library-newbase >= 26.12.2
-Requires: smartmet-library-spine >= 26.12.2
-Requires: smartmet-engine-grid >= 26.11.9-1
-Requires: smartmet-server >= 26.10.17
+Requires: smartmet-library-locus >= 26.12.3
+Requires: smartmet-library-macgyver >= 26.12.3
+Requires: smartmet-library-newbase >= 26.12.3
+Requires: smartmet-library-spine >= 26.12.3
+Requires: smartmet-engine-grid >= 26.12.3
+Requires: smartmet-server >= 26.12.3
 #Requires: %{smartmet_boost}-filesystem
 #Requires: %{smartmet_boost}-iostreams
 #Requires: %{smartmet_boost}-regex
@@ -51,7 +51,7 @@ Requires: openssl
 Requires: jsoncpp
 Provides: %{SPECNAME}
 #TestRequires: smartmet-library-spine-plugin-test >= 26.11.11
-#TestRequires: smartmet-engine-grid >= 26.11.9-1
+#TestRequires: smartmet-engine-grid >= 26.12.3
 #TestRequires: valkey
 #TestRequires: smartmet-test-data >= 26.8.26
 #TestRequires: smartmet-library-grid-files-test >= 26.10.26
@@ -80,6 +80,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/%{DIRNAME}
 
 %changelog
+* Thu Dec 3 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.3-1.fmi
+- Repackaged due to the ABI change of the date library in macgyver
+
 * Wed Dec 2 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.2-1.fmi
 - Producer ids and message indexes which do not fit in 32 bits are rejected
 
