@@ -19,7 +19,7 @@
               "grid-admin": {
                 "type": "group",
                 "settings": {
-                  "authenticationRequired": { "type": "bool", "default": false, "doc": "Require a login; when false the Content Server API is open (a warning is printed at startup)." },
+                  "authenticationRequired": { "type": "bool", "default": false, "doc": "Require a login; the Content Server API (method=) then needs a logged-in member of the grid-admin group (groupsFile). When false the API is open (a warning is printed at startup)." },
                   "usersFile": { "$ref": "file", "default": "", "doc": "Users of the login." },
                   "groupsFile": { "$ref": "file", "default": "", "doc": "Groups and their permissions." },
                   "readMethodsEnabled": { "type": "bool", "default": true, "doc": "Allow the read methods of the Content Server API." },
