@@ -4,7 +4,7 @@
 Summary: SmartMet grid admin plugin
 Name: %{SPECNAME}
 Version: 26.12.4
-Release: 3%{?dist}.fmi
+Release: 4%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-grid-admin
@@ -78,8 +78,13 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/plugins/%{DIRNAME}.so
 %defattr(0664,root,root,0775)
 %{_datadir}/smartmet/%{DIRNAME}
+%dir %{_datadir}/smartmet/config-schema
+%{_datadir}/smartmet/config-schema/plugins.grid-admin.json
 
 %changelog
+* Fri Dec 04 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.4-4.fmi
+- Added a schema of the configuration settings, installed as /usr/share/smartmet/config-schema/plugins.grid-admin.json
+
 * Fri Dec 04 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.4-3.fmi
 - The login hash is converted to hexadecimal without sprintf
 

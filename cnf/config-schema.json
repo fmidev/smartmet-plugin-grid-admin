@@ -1,0 +1,80 @@
+{
+  "schema": "smartmet-config-schema/1",
+  "module": "plugins.grid-admin",
+  "package": "smartmet-plugin-grid-admin",
+  "format": "gridconf",
+  "doc": "Grid admin plugin: the private /grid-admin Content Server API and pages, and the /grid-console user interface.",
+  "defs": {
+    "file": { "type": "string", "format": "path", "pathBase": "absolute" }
+  },
+  "root": {
+    "type": "group",
+    "settings": {
+      "smartmet": {
+        "type": "group",
+        "settings": {
+          "plugin": {
+            "type": "group",
+            "settings": {
+              "grid-admin": {
+                "type": "group",
+                "settings": {
+                  "authenticationRequired": { "type": "bool", "default": false, "doc": "Require a login; the Content Server API (method=) then needs a logged-in member of the grid-admin group (groupsFile). When false the API is open (a warning is printed at startup)." },
+                  "usersFile": { "$ref": "file", "default": "", "doc": "Users of the login." },
+                  "groupsFile": { "$ref": "file", "default": "", "doc": "Groups and their permissions." },
+                  "readMethodsEnabled": { "type": "bool", "default": true, "doc": "Allow the read methods of the Content Server API." },
+                  "writeMethodsEnabled": { "type": "bool", "default": false, "doc": "Allow the write methods of the Content Server API." },
+                  "content-server": {
+                    "type": "group",
+                    "doc": "The content server the API uses.",
+                    "settings": {
+                      "type": {
+                        "type": "string",
+                        "mandatory": true,
+                        "enum": ["redis", "postgresql", "corba", "http"],
+                        "doc": "Content server type; a missing or other value stops the plugin. Case-sensitive."
+                      },
+                      "redis": {
+                        "type": "group",
+                        "doc": "Used when type = redis. address, port and tablePrefix are expected: a missing one prints an error at startup and the default is used.",
+                        "settings": {
+                          "address": { "type": "string", "default": "127.0.0.1" },
+                          "port": { "type": "int", "default": 6379, "min": 0, "max": 65535 },
+                          "tablePrefix": { "type": "string", "default": "" },
+                          "secondaryAddress": { "type": "string", "default": "127.0.0.1" },
+                          "secondartAddress": { "type": "string", "deprecated": "the old misspelling of secondaryAddress, read only when secondaryAddress is missing" },
+                          "secondaryPort": { "type": "int", "default": 0, "min": 0, "max": 65535, "doc": "0 = no secondary server." },
+                          "lockEnabled": { "type": "bool", "default": false },
+                          "password": { "type": "string", "secret": true, "doc": "Redis password; empty = no authentication." }
+                        }
+                      },
+                      "postgresql": {
+                        "type": "group",
+                        "doc": "Used when type = postgresql.",
+                        "settings": {
+                          "primaryConnectionString": { "type": "string", "secret": true },
+                          "secondaryConnectionString": { "type": "string", "secret": true }
+                        }
+                      },
+                      "corba": { "type": "group", "doc": "Used when type = corba.", "settings": { "ior": { "type": "string" } } },
+                      "http": { "type": "group", "doc": "Used when type = http.", "settings": { "url": { "type": "string" } } }
+                    }
+                  },
+                  "ui": {
+                    "type": "group",
+                    "doc": "The /grid-console user interface; always private.",
+                    "settings": {
+                      "url": { "type": "string", "default": "/grid-console", "doc": "URL prefix; must start and must not end with / and must differ from /grid-admin (else the plugin does not start). Empty = no user interface." },
+                      "directory": { "$ref": "file", "default": "/usr/share/smartmet/grid-admin", "doc": "Files of the user interface." },
+                      "viewer": { "type": "string", "default": "/gui", "doc": "URL of the grid-gui viewer that content rows link to." }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
