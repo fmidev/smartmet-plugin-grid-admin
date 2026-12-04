@@ -4,7 +4,7 @@
 Summary: SmartMet grid admin plugin
 Name: %{SPECNAME}
 Version: 26.12.4
-Release: 1%{?dist}.fmi
+Release: 2%{?dist}.fmi
 License: MIT
 Group: SmartMet/Plugins
 URL: https://github.com/fmidev/smartmet-plugin-grid-admin
@@ -31,8 +31,8 @@ BuildRequires: smartmet-library-locus-devel >= 26.12.3
 BuildRequires: smartmet-library-macgyver-devel >= 26.12.3
 BuildRequires: smartmet-library-newbase-devel >= 26.12.3
 BuildRequires: smartmet-library-grid-files-devel >= 26.12.4
-BuildRequires: smartmet-library-grid-content-devel >= 26.12.4
-BuildRequires: smartmet-engine-grid-devel >= 26.12.3
+BuildRequires: smartmet-library-grid-content-devel >= 26.12.4-3
+BuildRequires: smartmet-engine-grid-devel >= 26.12.4-2
 BuildRequires: gdal312-devel
 BuildRequires: jsoncpp-devel
 Requires: libconfig17
@@ -40,7 +40,7 @@ Requires: smartmet-library-locus >= 26.12.3
 Requires: smartmet-library-macgyver >= 26.12.3
 Requires: smartmet-library-newbase >= 26.12.3
 Requires: smartmet-library-spine >= 26.12.3
-Requires: smartmet-engine-grid >= 26.12.3
+Requires: smartmet-engine-grid >= 26.12.4-2
 Requires: smartmet-server >= 26.12.3
 #Requires: %{smartmet_boost}-filesystem
 #Requires: %{smartmet_boost}-iostreams
@@ -51,7 +51,7 @@ Requires: openssl
 Requires: jsoncpp
 Provides: %{SPECNAME}
 #TestRequires: smartmet-library-spine-plugin-test >= 26.11.11
-#TestRequires: smartmet-engine-grid >= 26.12.3
+#TestRequires: smartmet-engine-grid >= 26.12.4-2
 #TestRequires: valkey
 #TestRequires: smartmet-test-data >= 26.8.26
 #TestRequires: smartmet-library-grid-files-test >= 26.10.26
@@ -80,6 +80,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_datadir}/smartmet/%{DIRNAME}
 
 %changelog
+* Fri Dec 4 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.4-2.fmi
+- Rebuilt for the grid-content and grid engine ABI changes
+
 * Fri Dec 4 2026 Mika Heiskanen <mika.heiskanen@fmi.fi> - 26.12.4-1.fmi
 - Repackaged due to grid-files and grid-content ABI changes
 
