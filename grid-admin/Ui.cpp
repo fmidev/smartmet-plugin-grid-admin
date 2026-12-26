@@ -275,7 +275,7 @@ Json::Value producerJson(const T::ProducerInfo& p)
 Json::Value generationJson(const T::GenerationInfo& g)
 {
   Json::Value json(Json::objectValue);
-  json["id"] = Json::UInt(g.mGenerationId);
+  json["id"] = Json::UInt64(g.mGenerationId);
   json["producerId"] = Json::UInt(g.mProducerId);
   json["name"] = g.mName;
   json["description"] = g.mDescription;
@@ -295,9 +295,9 @@ Json::Value generationJson(const T::GenerationInfo& g)
 Json::Value fileJson(const T::FileInfo& f)
 {
   Json::Value json(Json::objectValue);
-  json["id"] = Json::UInt(f.mFileId);
+  json["id"] = Json::UInt64(f.mFileId);
   json["producerId"] = Json::UInt(f.mProducerId);
-  json["generationId"] = Json::UInt(f.mGenerationId);
+  json["generationId"] = Json::UInt64(f.mGenerationId);
   json["name"] = f.mName;
   json["type"] = fileTypeName(f.mFileType);
   json["typeCode"] = f.mFileType;
@@ -1208,7 +1208,7 @@ Json::Value Plugin::api_files(const HTTP::Request& theRequest)
     {
       if (static_cast<long long>(i) == limit)
       {
-        next = Json::UInt(files[i]->mFileId);
+        next = Json::UInt64(files[i]->mFileId);
         break;
       }
       list.append(fileJson(*files[i]));
@@ -1734,7 +1734,7 @@ Json::Value Plugin::api_modify(const HTTP::Request& theRequest, SessionManagemen
         if (g.mName.empty() || g.mAnalysisTime.empty())
           throw BadRequest("A generation needs a name and an analysis time");
         check(contentServer->addGenerationInfo(0, g), "Adding the generation");
-        result["id"] = Json::UInt(g.mGenerationId);
+        result["id"] = Json::UInt64(g.mGenerationId);
       }
       else
       {
@@ -1749,7 +1749,7 @@ Json::Value Plugin::api_modify(const HTTP::Request& theRequest, SessionManagemen
         }
         else
           check(contentServer->deleteGenerationInfoById(0, id), "Deleting the generation");
-        result["id"] = Json::UInt(id);
+        result["id"] = Json::UInt64(id);
       }
     }
     else if (type == "file")
@@ -1767,7 +1767,7 @@ Json::Value Plugin::api_modify(const HTTP::Request& theRequest, SessionManagemen
         if (f.mName.empty())
           throw BadRequest("A file needs a name");
         check(contentServer->addFileInfo(0, f), "Adding the file");
-        result["id"] = Json::UInt(f.mFileId);
+        result["id"] = Json::UInt64(f.mFileId);
       }
       else
       {
@@ -1782,7 +1782,7 @@ Json::Value Plugin::api_modify(const HTTP::Request& theRequest, SessionManagemen
         }
         else
           check(contentServer->deleteFileInfoById(0, id), "Deleting the file");
-        result["id"] = Json::UInt(id);
+        result["id"] = Json::UInt64(id);
       }
     }
     else if (type == "content")
@@ -1817,7 +1817,7 @@ Json::Value Plugin::api_modify(const HTTP::Request& theRequest, SessionManagemen
         else
           check(contentServer->deleteContentInfo(0, fileId, messageIndex), "Deleting the message");
       }
-      result["file"] = Json::UInt(fileId);
+      result["file"] = Json::UInt64(fileId);
       result["message"] = Json::UInt(messageIndex);
     }
     else
